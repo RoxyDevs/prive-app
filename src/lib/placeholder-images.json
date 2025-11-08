@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "prive-hero",
+      "description": "Abstract gold and black luxury background",
+      "imageUrl": "https://images.unsplash.com/photo-1761437856297-e7d0191f9a42?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YWJzdHJhY3QlMjBsdXh1cnl8ZW58MHx8fHwxNzYyNTYwNzg0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract luxury"
+    },
+    {
+      "id": "creator-avatar-1",
+      "description": "Portrait of a content creator",
+      "imageUrl": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d29tYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI0NTg3Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "creator-avatar-2",
+      "description": "Portrait of a content creator",
+      "imageUrl": "https://images.unsplash.com/photo-1624395213043-fa2e123b2656?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxtYW4lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI1MzE0Njd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "creator-avatar-3",
+      "description": "Portrait of a content creator",
+      "imageUrl": "https://images.unsplash.com/photo-1521119989659-a83eee488004?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjI0NzE2NDF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "post-image-1",
+      "description": "Artistic photo from a creator",
+      "imageUrl": "https://images.unsplash.com/photo-1715149180726-e207d4394d28?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxib3Vkb2lyJTIwcGhvdG98ZW58MHx8fHwxNzYyNDg1NjkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "boudoir photo"
+    },
+    {
+      "id": "post-image-2",
+      "description": "Lifestyle photo from a creator",
+      "imageUrl": "https://images.unsplash.com/photo-1516726817505-f5ed825624d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxmaXRuZXNzJTIwbW9kZWx8ZW58MHx8fHwxNzYyNTYwNzgzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fitness model"
+    },
+    {
+      "id": "post-image-3",
+      "description": "Cosplay photo from a creator",
+      "imageUrl": "https://images.unsplash.com/flagged/photo-1563296412-742dfbae0afe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb3NwbGF5fGVufDB8fHx8MTc2MjU2MDc4NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cosplay"
+    },
+    {
+      "id": "profile-banner",
+      "description": "Creator profile banner image",
+      "imageUrl": "https://images.unsplash.com/photo-1615212466058-8d85dd9c7cd2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxhYnN0cmFjdCUyMHBhdHRlcm58ZW58MHx8fHwxNzYyNDc1MDcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "abstract pattern"
+    }
+  ]
 }
