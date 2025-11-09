@@ -4,9 +4,15 @@ import { FirebaseOptions, getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
+declare global {
+  interface Window {
+    __FIREBASE_CONFIG__?: FirebaseOptions;
+  }
+}
+
 const firebaseConfig: FirebaseOptions = 
   typeof window !== 'undefined' 
-    ? JSON.parse(process.env.NEXT_PUBLIC_FIREBASE_CONFIG || '{}')
+    ? window.__FIREBASE_CONFIG__ || {}
     : {};
 
 function getFirebase() {
