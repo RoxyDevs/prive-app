@@ -27,8 +27,18 @@ export function FirebaseClientProvider({
   useEffect(() => {
     // This check ensures that Firebase is only initialized on the client-side.
     if (typeof window !== 'undefined') {
-      const { app, auth, firestore } = getFirebase();
-      setFirebaseInstances({ app, auth, firestore });
+      const firebaseConfigStr = process.env.NEXT_PUBLIC_FIREBASE_CONFIG;
+      if (firebaseConfigStr) {
+          try {
+            const firebaseConfig = JSON.parse(firebaseConfigStr);
+            const { app, auth, firestore } = getFirebase(firebaseConfig);
+            setFirebaseInstances({ app, auth, firestore });
+          } catch(e) {
+            console.error("Failed to parse Firebase config:", e);
+          }
+      } else {
+        console.error("Firebase config not found in environment variables.");
+      }
     }
   }, []);
 

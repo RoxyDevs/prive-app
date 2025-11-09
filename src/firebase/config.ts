@@ -4,18 +4,7 @@ import { FirebaseOptions, getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-declare global {
-  interface Window {
-    __FIREBASE_CONFIG__?: FirebaseOptions;
-  }
-}
-
-const firebaseConfig: FirebaseOptions = 
-  typeof window !== 'undefined' 
-    ? window.__FIREBASE_CONFIG__ || {}
-    : {};
-
-function getFirebase() {
+function getFirebase(firebaseConfig: FirebaseOptions) {
   const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const firestore = getFirestore(app);
