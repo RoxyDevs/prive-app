@@ -1,10 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { getFirebase } from './config';
-import { FirebaseProvider } from './provider';
-
-// This is a singleton that ensures Firebase is initialized only once.
-const { app, auth, firestore } = getFirebase();
+import { FirebaseProvider, type FirebaseProviderProps } from './provider';
 
 /**
  * A client-side provider that initializes Firebase and provides it to the
@@ -21,8 +19,27 @@ export function FirebaseClientProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const [firebaseInstances, setFirebaseInstances] = useState<
+    Omit<FirebaseProviderProps, 'children'> | undefined
+  >(undefined);
+
+  useEffect(() => {
+    // Initialize Firebase on the client side
+    const { app, auth, firestore } = getFirebase();
+    setFirebaseInstances({ app, auth, firestore });
+  }, []);
+
+  if (!firebaseInstances) {
+    // You can render a loading spinner or null here
+    return null;
+  }
+
   return (
-    <FirebaseProvider app={app} auth={auth} firestore={firestore}>
+    <FirebaseProvider
+      app={firebaseInstances.app}
+      auth={firebaseInstances.auth}
+      firestore={firebaseInstances.firestore}
+    >
       {children}
     </FirebaseProvider>
   );
