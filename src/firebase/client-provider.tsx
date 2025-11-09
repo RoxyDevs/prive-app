@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import type { FirebaseProviderProps } from './provider';
-import { getFirebase } from './config';
 import { FirebaseProvider } from './provider';
+import { getFirebase } from './config';
 
 /**
  * A client-side provider that initializes Firebase and provides it to the
@@ -25,8 +25,11 @@ export function FirebaseClientProvider({
   >(undefined);
 
   useEffect(() => {
-    const { app, auth, firestore } = getFirebase();
-    setFirebaseInstances({ app, auth, firestore });
+    // This check ensures that Firebase is only initialized on the client-side.
+    if (typeof window !== 'undefined') {
+      const { app, auth, firestore } = getFirebase();
+      setFirebaseInstances({ app, auth, firestore });
+    }
   }, []);
 
   if (!firebaseInstances) {
