@@ -4,9 +4,10 @@ import { FirebaseOptions, getApp, getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-const firebaseConfig: FirebaseOptions = JSON.parse(
-  process.env.NEXT_PUBLIC_FIREBASE_CONFIG || '{}'
-);
+const firebaseConfig: FirebaseOptions = 
+  typeof window !== 'undefined' 
+    ? JSON.parse(process.env.NEXT_PUBLIC_FIREBASE_CONFIG || '{}')
+    : {};
 
 function getFirebase() {
   const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);

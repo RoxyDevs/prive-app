@@ -30,7 +30,8 @@ export function FirebaseClientProvider({
   }, []);
 
   if (!firebaseInstances) {
-    // You can render a loading spinner or null here
+    // You can render a loading spinner or null here.
+    // Returning null prevents children from rendering prematurely.
     return null;
   }
 
