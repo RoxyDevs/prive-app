@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { DashboardLayout } from "@/components/layout/dashboard-layout";
 import { Toaster } from "@/components/ui/toaster";
+import { FirebaseClientProvider } from "@/firebase/client-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -28,7 +29,9 @@ export default function RootLayout({
         />
       </head>
       <body className="font-body antialiased">
-        <DashboardLayout>{children}</DashboardLayout>
+        <FirebaseClientProvider>
+          <DashboardLayout>{children}</DashboardLayout>
+        </FirebaseClientProvider>
         <Toaster />
       </body>
     </html>

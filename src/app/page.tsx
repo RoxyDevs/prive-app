@@ -1,3 +1,6 @@
+
+"use client";
+
 import Image from "next/image";
 import {
   Bell,
@@ -8,6 +11,7 @@ import {
   Users,
   Wallet,
 } from "lucide-react";
+import Link from 'next/link';
 
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -22,6 +26,8 @@ import {
 } from "@/components/ui/card";
 import { PostCard } from "@/components/post-card";
 import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/firebase";
+
 
 const creatorAvatar1 = PlaceHolderImages.find(
   (img) => img.id === "creator-avatar-1"
@@ -100,14 +106,16 @@ const suggestedCreators = [
 ];
 
 export default function Home() {
+  const { user } = useAuth();
+  
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8 p-4 md:p-6">
       <main className="md:col-span-2 lg:col-span-3 space-y-6">
         <Card>
           <CardHeader className="flex flex-row items-center gap-4">
             <Avatar>
-              <AvatarImage src={creatorAvatar1?.imageUrl} data-ai-hint={creatorAvatar1?.imageHint}/>
-              <AvatarFallback>U</AvatarFallback>
+              <AvatarImage src={user?.photoURL || creatorAvatar1?.imageUrl} data-ai-hint={creatorAvatar1?.imageHint}/>
+              <AvatarFallback>{user?.displayName?.charAt(0) || 'U'}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
               <Button variant="ghost" className="w-full justify-start text-muted-foreground">What's on your mind?</Button>
@@ -124,34 +132,52 @@ export default function Home() {
       </main>
 
       <aside className="hidden md:block lg:col-span-1 space-y-6">
-        <Card className="overflow-hidden">
-          <CardHeader className="p-0">
-             <div className="relative h-24 bg-accent">
-               {/* Banner can go here */}
-             </div>
-          </CardHeader>
-          <CardContent className="pt-8 text-center relative">
-            <Avatar className="w-24 h-24 absolute -top-12 left-1/2 -translate-x-1/2 border-4 border-card">
-              <AvatarImage src={creatorAvatar1?.imageUrl} data-ai-hint={creatorAvatar1?.imageHint} />
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-            <h2 className="text-xl font-bold font-headline mt-4">Jessica</h2>
-            <p className="text-muted-foreground text-sm">@jessica_doe</p>
-            <div className="flex justify-around mt-4 text-sm">
-                <div className="text-center">
-                    <p className="font-bold">1.2K</p>
-                    <p className="text-muted-foreground">Following</p>
-                </div>
-                <div className="text-center">
-                    <p className="font-bold">4.8K</p>
-                    <p className="text-muted-foreground">Followers</p>
-                </div>
-            </div>
-          </CardContent>
-          <CardFooter>
-             <Button variant="outline" className="w-full">View Profile</Button>
-          </CardFooter>
-        </Card>
+        {user ? (
+          <Card className="overflow-hidden">
+            <CardHeader className="p-0">
+               <div className="relative h-24 bg-accent">
+                 {/* Banner can go here */}
+               </div>
+            </CardHeader>
+            <CardContent className="pt-8 text-center relative">
+              <Avatar className="w-24 h-24 absolute -top-12 left-1/2 -translate-x-1/2 border-4 border-card">
+                <AvatarImage src={user.photoURL || creatorAvatar1?.imageUrl} data-ai-hint={creatorAvatar1?.imageHint} />
+                <AvatarFallback>{user.displayName?.charAt(0) || 'U'}</AvatarFallback>
+              </Avatar>
+              <h2 className="text-xl font-bold font-headline mt-4">{user.displayName || "Anonymous"}</h2>
+              <p className="text-muted-foreground text-sm">{user.email}</p>
+              <div className="flex justify-around mt-4 text-sm">
+                  <div className="text-center">
+                      <p className="font-bold">1.2K</p>
+                      <p className="text-muted-foreground">Following</p>
+                  </div>
+                  <div className="text-center">
+                      <p className="font-bold">4.8K</p>
+                      <p className="text-muted-foreground">Followers</p>
+                  </div>
+              </div>
+            </CardContent>
+            <CardFooter>
+              <Link href="/profile" className="w-full">
+                <Button variant="outline" className="w-full">View Profile</Button>
+              </Link>
+            </CardFooter>
+          </Card>
+        ) : (
+           <Card>
+              <CardHeader>
+                <CardTitle className="text-lg font-headline">Welcome to Privé</CardTitle>
+                <CardDescription>
+                  Sign in to see your personalized feed and connect with creators.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Link href="/login" className="w-full">
+                  <Button className="w-full bg-primary/90 hover:bg-primary">Login</Button>
+                </Link>
+              </CardContent>
+           </Card>
+        )}
 
         <Card>
           <CardHeader>

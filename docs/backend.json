@@ -1,0 +1,79 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Represents a user in the system, directly mapping to Firebase Authentication users.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The unique identifier for the user, provided by Firebase Auth."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "The user's email address."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's public display name."
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "The URL of the user's profile picture."
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Whether the user's email address has been verified."
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores additional, public-facing information about a user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "The user's unique ID, linking to the Auth user."
+        },
+        "username": {
+          "type": "string",
+          "description": "The user's unique, public-facing username for interactions within the app."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's full name or preferred public name."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography or description for the user's profile."
+        },
+        "avatarUrl": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL for the user's custom avatar."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The timestamp when the user profile was created."
+        }
+      },
+      "required": ["uid", "username", "displayName", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["email-password", "google.com"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Stores the public profile information for each user."
+    }
+  }
+}
