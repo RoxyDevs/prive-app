@@ -67,6 +67,7 @@ export function PostCard({ post }: { post: Post }) {
               height={post.imageHeight || 800}
               className="w-full h-auto object-cover"
               data-ai-hint={post.imageHint}
+              priority
             />
             {!showNsfw && (
               <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/60 backdrop-blur-2xl text-white p-4">
